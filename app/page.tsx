@@ -18,9 +18,9 @@ export default async function Home() {
             <i /> THE OPEN MUSIC ARCHIVE
           </span>
           <h1>
-            Find your favorite
+            Enjoy the Malawian
             <br />
-            <em>songs here!.</em>
+            <em>Fresh Waves!.</em>
           </h1>
           <p>
             This platform has been sponsored by mihag creations team with single
