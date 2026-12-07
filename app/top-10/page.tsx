@@ -8,7 +8,7 @@ export const metadata = {
 export default async function Top() {
   return (
     <main className="wrap page">
-      <span className="kicker">SIDEWAVE / THE CHART</span>
+      <span className="kicker">eNaFe Sounds / THE CHART</span>
       <h1>Top 10 downloads</h1>
       <p>
         The most downloaded tracks in the archive, ranked by accepted download

@@ -15,7 +15,7 @@ export default async function Login({
   const { token } = await searchParams;
   return (
     <main className="wrap page narrow">
-      <span className="kicker">SIDEWAVE / PRIVATE ACCESS</span>
+      <span className="kicker">eNaFe Sounds / PRIVATE ACCESS</span>
       <h1>Administrator sign in</h1>
       <AdminLogin
         ready={authReady}

@@ -1,4 +1,4 @@
-# Sidewave
+# eNaFe Sounds
 
 A public independent music archive with a private administrator dashboard. Listeners need no accounts. Bun, Next.js App Router, strict TypeScript, Zustand, Drizzle, Neon PostgreSQL, Better Auth, and Neon Object Storage (S3-compatible).
 
@@ -48,7 +48,7 @@ Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` to a sender on your verified Resend
 - `/admin/dashboard/music/new` — upload form with progress, validation and duplicate-submit protection.
 - `/admin/dashboard/music/[id]/edit` — metadata edits, artwork replacement and optional audio replacement. New objects are written first, the row is updated, then the old objects are removed.
 
-Deletion verifies the database record and only removes object keys owned by Sidewave (`music/`, `artwork/`, and the legacy `audio/`, `covers/` prefixes). A failed object cleanup is logged for operator reconciliation; the database remains the source of truth.
+Deletion verifies the database record and only removes object keys owned by eNaFe Sounds (`music/`, `artwork/`, and the legacy `audio/`, `covers/` prefixes). A failed object cleanup is logged for operator reconciliation; the database remains the source of truth.
 
 ## Public API
 

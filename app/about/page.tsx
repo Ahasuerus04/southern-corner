@@ -5,10 +5,10 @@ export default function About() {
   return (
     <main className="wrap page">
       <div className="about-copy">
-        <span className="kicker">SIDEWAVE / LINER NOTES</span>
-        <h1>About Southern corner</h1>
+        <span className="kicker">eNaFe Sounds / LINER NOTES</span>
+        <h1>About eNaFe Sounds</h1>
         <p>
-          Sidewave is an open listening room for independent music. Browse the
+          eNaFe Sounds is an open listening room for independent music. Browse the
           sleeves, play a track, and take a copy with you. There are no listener
           accounts or subscriptions.
         </p>
@@ -41,7 +41,7 @@ export default function About() {
         )}
         <div className="actions">
           <Link className="primary" href="/music">
-            Explore our Library
+            Explore our Library and many more
           </Link>
         </div>
       </div>

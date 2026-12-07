@@ -9,7 +9,7 @@ export function Logo() {
       <span>
         <AudioLines size={23} strokeWidth={2.8} />
       </span>
-      Sidewave
+      eNaFe Sounds
     </Link>
   );
 }

@@ -13,7 +13,7 @@ export const samples: Track[] = entries.map(([title, artist, genre], i) => ({
   title,
   artist,
   genre,
-  description: `An original ${genre.toLowerCase()} synthesizer study from the Sidewave development collection.`,
+  description: `An original ${genre.toLowerCase()} synthesizer study from the eNaFe Sounds development collection.`,
   cover: `/cover-${i + 1}.webp`,
   duration: 24 + i * 4,
   downloads: 0,

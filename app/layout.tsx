@@ -10,8 +10,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Southern corner — The open music archive",
-    template: "%s · Southern corner",
+    default: "eNaFe Sounds — The open music archive",
+    template: "%s · eNaFe Sounds",
   },
   description:
     "This platform has been sponsored by mihag creations team with single and strong agenda, Helping all the Upcoming artists by exposing their talents and skills to the world",
@@ -32,10 +32,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <small>
             {demo
               ? "Local development collection · original demo recordings"
-              : "Sponsored by mihag creations"
+              : "Sponsored by mihag creations team"
   }
           </small>
-          <Link href="/admin">Created by Hasuerus </Link>
+          <Link href="/admin" id="has">Created by Hasuerus </Link>
         </footer>
         <Player />
         <Toaster position="bottom-right" theme="dark" />

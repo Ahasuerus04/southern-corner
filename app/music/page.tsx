@@ -34,7 +34,7 @@ export default async function Music({
     "/music?" + new URLSearchParams({ ...p, page: String(n) });
   return (
     <main className="wrap page">
-      <span className="kicker">SIDEWAVE / CATALOG</span>
+      <span className="kicker">eNaFe Sounds / CATALOG</span>
       <h1>Music library</h1>
       <p>Find a sound to make your own.</p>
       <Form className="filters" action="/music">

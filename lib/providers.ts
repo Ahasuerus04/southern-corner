@@ -51,14 +51,14 @@ function auth() {
       minPasswordLength: 12,
       maxPasswordLength: 72,
       revokeSessionsOnPasswordReset: true,
-      // Better Auth defaults to scrypt. Sidewave uses bcrypt as required by
+      // Better Auth defaults to scrypt. eNaFe Sounds uses bcrypt as required by
       // the deployment policy; the same functions verify existing hashes.
       password: {
         hash: (password) => hash(password, 12),
         verify: ({ hash: stored, password }) =>
           /^\$2[aby]\$/.test(stored)
             ? compare(password, stored)
-            : // Accounts created by earlier Sidewave versions used Better
+            : // Accounts created by earlier versions used Better
               // Auth's scrypt format. Keep them usable; new hashes are bcrypt.
               verifyLegacyPassword({ hash: stored, password }),
       },
@@ -80,7 +80,7 @@ function auth() {
                 body: JSON.stringify({
                   from: env.RESEND_FROM_EMAIL,
                   to: [user.email],
-                  subject: "Reset your Sidewave administrator password",
+                  subject: "Reset your eNaFe Sounds administrator password",
                   text: `Use this one-time link to reset your password: ${url}`,
                 }),
               });

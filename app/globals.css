@@ -6,7 +6,7 @@
   --edge: #303630;
   --ink: #f3f4ee;
   --soft: #adb3aa;
-  --lime: #c2f67a;
+  --lime: #f4ffd7;
   --dim: #829277;
   --danger: #ff9a8a;
 }
@@ -74,6 +74,7 @@ header {
   font-size: 25px;
   font-weight: 750;
   letter-spacing: -1.5px;
+  white-space: nowrap;
 }
 .logo span {
   border-radius: 8px;
@@ -645,7 +646,8 @@ input[type="range"] {
     justify-content: space-between;
   }
   .logo {
-    font-size: 21px;
+    font-size: 18px;
+    letter-spacing: -0.8px;
     gap: 6px;
   }
   .logo span {
@@ -656,8 +658,8 @@ input[type="range"] {
     gap: 0;
   }
   .navwrap nav a {
-    font-size: 12px;
-    padding: 7px 8px;
+    font-size: 11px;
+    padding: 6px 4px;
   }
   .open-tag {
     display: none;
@@ -802,12 +804,12 @@ input[type="range"] {
 }
 .light {
   color-scheme: light;
-  --bg: #f4f6ef;
+  --bg: #e5eada;
   --surface: white;
   --edge: #d6dece;
   --ink: #182117;
   --soft: #53604f;
-  --lime: #47791f;
+  --lime: #091301;
   --dim: #65765d;
   --danger: #a52a1a;
 }
@@ -842,7 +844,7 @@ input[type="range"] {
     margin-left: 0;
   }
   .navwrap nav a {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
   .navwrap {
     gap: 4px;
@@ -1146,4 +1148,21 @@ input[type="range"] {
   .dialog {
     padding: 20px;
   }
+  #has{
+    display: none;
+  }
 }
+@media (max-width: 380px) {
+  header .logo {
+    font-size: 17px;
+    letter-spacing: -0.5px;
+  }
+  header .logo span {
+    display: none;
+  }
+  .navwrap nav a {
+    font-size: 10px;
+    padding: 6px 3px;
+  }
+}
+

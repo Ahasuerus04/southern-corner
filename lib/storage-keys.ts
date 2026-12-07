@@ -9,7 +9,7 @@ export const ARTWORK_PREFIX = "artwork/";
 
 /**
  * Prefixes this application is allowed to write to and delete from. The
- * legacy prefixes keep records created by earlier versions of Sidewave
+ * legacy prefixes keep records created by earlier versions of eNaFe Sounds
  * manageable after the move to Neon Object Storage.
  */
 export const MANAGED_PREFIXES = [

@@ -32,7 +32,7 @@ export default async function Detail({ params }: P) {
   return (
     <main className="wrap page">
       <Link className="link" href="/music">
-        ← Back to library
+        Back to library
       </Link>
       <div className="detail" style={{ marginTop: 24 }}>
         <img src={t.cover} alt={`${t.title} cover`} />

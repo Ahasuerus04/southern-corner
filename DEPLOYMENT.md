@@ -1,4 +1,4 @@
-# Deploying Sidewave
+# Deploying eNaFe Sounds
 
 ## Vercel environment variables
 
