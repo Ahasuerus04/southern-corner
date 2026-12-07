@@ -27,6 +27,7 @@ export function Nav() {
             ["/poems", "Poems"],
             ["/top-10", "Top 10"],
             ["/about", "About"],
+            ["/event", "Events"],
           ].map(([url, title]) => (
             <Link
               key={url}
