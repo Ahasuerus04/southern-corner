@@ -36,32 +36,50 @@ export function SectionHead({
     </div>
   );
 }
-export function Empty() {
+export const trackPath = (t: Track) =>
+  t.kind === "poem" ? `/poems/${t.slug}` : `/music/${t.slug}`;
+export function Empty({
+  title = "No tracks here yet",
+  text = "Try a different search or check back for a new release.",
+}: {
+  title?: string;
+  text?: string;
+}) {
   return (
     <div className="empty">
       <Disc3 />
-      <h3>No tracks here yet</h3>
-      <p>Try a different search or check back for a new release.</p>
+      <h3>{title}</h3>
+      <p>{text}</p>
     </div>
   );
 }
-export function Cards({ list }: { list: Track[] }) {
-  if (!list.length) return <Empty />;
+export function Cards({
+  list,
+  emptyTitle,
+  emptyText,
+}: {
+  list: Track[];
+  emptyTitle?: string;
+  emptyText?: string;
+}) {
+  if (!list.length) return <Empty title={emptyTitle} text={emptyText} />;
   return (
     <div className="cards">
       {list.map((t, i) => (
         <article className="track-card" key={t.id}>
           <div className="art">
-            <Link href={`/music/${t.slug}`} aria-label={`Open ${t.title}`}>
+            <Link href={trackPath(t)} aria-label={`Open ${t.title}`}>
               <img src={t.cover} alt={`${t.title} cover artwork`} />
             </Link>
             <span className="timing">{clock(t.duration)}</span>
             <PlayTrack list={list} index={i} />
           </div>
           <div className="card-info">
-            <span className="micro genre">{t.genre}</span>
+            <span className="micro genre">
+              {t.kind === "poem" ? `Poem · ${t.genre}` : t.genre}
+            </span>
             <h3>
-              <Link href={`/music/${t.slug}`}>{t.title}</Link>
+              <Link href={trackPath(t)}>{t.title}</Link>
             </h3>
             <p>{t.artist}</p>
             <div className="card-foot">
@@ -80,11 +98,15 @@ export function Cards({ list }: { list: Track[] }) {
 export function Rows({
   list,
   ranked = false,
+  emptyTitle,
+  emptyText,
 }: {
   list: Track[];
   ranked?: boolean;
+  emptyTitle?: string;
+  emptyText?: string;
 }) {
-  if (!list.length) return <Empty />;
+  if (!list.length) return <Empty title={emptyTitle} text={emptyText} />;
   return (
     <div className="rows">
       {list.map((t, i) => (
@@ -96,10 +118,12 @@ export function Rows({
           )}
           <img src={t.cover} alt="" />
           <div className="row-name">
-            <Link href={`/music/${t.slug}`}>{t.title}</Link>
+            <Link href={trackPath(t)}>{t.title}</Link>
             <small>{t.artist}</small>
           </div>
-          <small className="row-genre">{t.genre}</small>
+          <small className="row-genre">
+            {t.kind === "poem" ? `Poem · ${t.genre}` : t.genre}
+          </small>
           <small>
             <Clock3 size={12} />
             {clock(t.duration)}

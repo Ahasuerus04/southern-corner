@@ -13,7 +13,7 @@ export async function GET(
   if (!demo && !isUuid(id))
     return Response.json({ error: "Track not found." }, { status: 404 });
   try {
-    const [track] = await catalog({ id, limit: 1 });
+    const [track] = await catalog({ id, kind: "music", limit: 1 });
     if (!track)
       return Response.json({ error: "Track not found." }, { status: 404 });
     return Response.json(

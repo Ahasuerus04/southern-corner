@@ -22,6 +22,7 @@ export async function GET(request: Request) {
         params.get("category")?.slice(0, 80) ||
         params.get("genre")?.slice(0, 80) ||
         "",
+      kind: "music" as const,
       sort: params.get("sort") || "newest",
       limit: pageSize,
       offset: (page - 1) * pageSize,
@@ -31,6 +32,7 @@ export async function GET(request: Request) {
       catalogCount({
         q: filters.q,
         genre: filters.genre,
+        kind: "music",
       }),
     ]);
     return Response.json(

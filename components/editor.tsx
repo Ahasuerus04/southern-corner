@@ -105,6 +105,7 @@ export function Editor({
         const metadata = {
           title: String(form.get("title") || ""),
           artist: String(form.get("artist") || ""),
+          kind: String(form.get("kind") || "music"),
           category: String(form.get("category") || ""),
           description: String(form.get("description") || ""),
           release: String(form.get("release") || ""),
@@ -129,8 +130,7 @@ export function Editor({
             });
             if (!response.ok) throw new Error(await responseError(response));
           } else {
-            const total =
-              (audioFile?.size ?? 0) + (artworkFile?.size ?? 0);
+            const total = (audioFile?.size ?? 0) + (artworkFile?.size ?? 0);
             let completed = 0;
             let audioKey: string | undefined;
             let artworkKey: string | undefined;
@@ -218,7 +218,7 @@ export function Editor({
             />
           </label>
           <label className="field">
-            Artist *
+            Artist / poet *
             <input
               required
               name="artist"
@@ -228,6 +228,17 @@ export function Editor({
           </label>
         </div>
         <label className="field">
+          Content type *
+          <select name="kind" defaultValue={t?.kind ?? "music"} required>
+            <option value="music">Music</option>
+            <option value="poem">Poem</option>
+          </select>
+          <small>
+            Choose Poem to publish this recording in the Poems tab instead of
+            the music library.
+          </small>
+        </label>
+        <label className="field">
           Category *
           <input
             required
@@ -235,7 +246,7 @@ export function Editor({
             list="music-categories"
             defaultValue={t?.genre}
             maxLength={80}
-            placeholder="Ambient, Electronic, Lo-fi…"
+            placeholder="Ambient, Spoken word, Inspirational…"
           />
           <datalist id="music-categories">
             {categories.map((category) => (
@@ -253,7 +264,7 @@ export function Editor({
             name="description"
             defaultValue={t?.description}
             maxLength={4000}
-            placeholder="Release notes, credits, licensing…"
+            placeholder="Description, credits, themes…"
           />
         </label>
         <label className="field">

@@ -21,6 +21,7 @@ export const tracks = pgTable(
     title: text().notNull(),
     artist: text().notNull(),
     genre: text().notNull().default("Other"),
+    kind: text().notNull().default("music"),
     description: text().notNull().default(""),
     audio: text("audio_object_key").notNull(),
     cover: text("cover_object_key"),
@@ -38,6 +39,7 @@ export const tracks = pgTable(
   (t) => [
     index("track_rank").on(t.published, t.downloads, t.created),
     index("track_recent").on(t.published, t.created),
+    index("track_kind").on(t.kind, t.published, t.created),
     index("track_title").on(t.title),
     index("track_artist").on(t.artist),
     index("track_genre").on(t.genre),

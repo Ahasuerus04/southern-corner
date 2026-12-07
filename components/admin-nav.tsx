@@ -5,8 +5,8 @@ import { toast } from "sonner";
 
 const links = [
   ["/admin/dashboard", "Overview"],
-  ["/admin/dashboard/music", "Manage music"],
-  ["/admin/dashboard/music/new", "Upload music"],
+  ["/admin/dashboard/music", "Manage catalog"],
+  ["/admin/dashboard/music/new", "Upload content"],
 ] as const;
 
 export function AdminNav() {

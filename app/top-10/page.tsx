@@ -15,7 +15,10 @@ export default async function Top() {
         requests.
       </p>
       <div className="actions" />
-      <Rows list={await catalog({ sort: "popular", limit: 10 })} ranked />
+      <Rows
+        list={await catalog({ sort: "popular", kind: "music", limit: 10 })}
+        ranked
+      />
     </main>
   );
 }

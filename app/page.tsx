@@ -6,9 +6,9 @@ import { catalog } from "@/lib/catalog";
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const [featured, top, recent] = await Promise.all([
-    catalog({ featured: true, limit: 4 }),
-    catalog({ sort: "popular", limit: 10 }),
-    catalog({ limit: 4 }),
+    catalog({ featured: true, kind: "music", limit: 4 }),
+    catalog({ sort: "popular", kind: "music", limit: 10 }),
+    catalog({ kind: "music", limit: 4 }),
   ]);
   return (
     <main className="wrap home">
@@ -23,8 +23,9 @@ export default async function Home() {
             <em>songs here!.</em>
           </h1>
           <p>
-            This platform has been sponsored by mihag creations team with single and strong agenda, Helping all the Upcoming artists by exposing their talents and skills to the world
-              
+            This platform has been sponsored by mihag creations team with single
+            and strong agenda, Helping all the Upcoming artists by exposing
+            their talents and skills to the world
           </p>
           <Form className="hero-search" action="/music">
             <Search size={18} />

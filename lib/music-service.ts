@@ -116,19 +116,20 @@ function readMetadata(form: FormData) {
       [
         "title",
         "artist",
+        "kind",
         "category",
         "genre",
         "description",
         "release",
         "published",
         "featured",
-      ].map((key) => [key, form.get(key) || ""]),
+      ].map((key) => [key, form.get(key) || (key === "kind" ? "music" : "")]),
     ),
   );
   if (!parsed.success)
     throw new MusicError(
       400,
-      "Check the title, artist, category, release date and text lengths.",
+      "Check the title, artist, content type, category, release date and text lengths.",
     );
   return parsed.data;
 }
@@ -251,6 +252,7 @@ export async function createMusic(form: FormData) {
         title: data.title,
         artist: data.artist,
         genre: data.genre,
+        kind: data.kind,
         description: data.description,
         release: data.release,
         published: data.published,
@@ -304,13 +306,12 @@ export async function updateMusic(id: string, form: FormData) {
         title: data.title,
         artist: data.artist,
         genre: data.genre,
+        kind: data.kind,
         description: data.description,
         release: data.release,
         published: data.published,
         featured: data.featured,
-        publishedAt: data.published
-          ? old.publishedAt || new Date()
-          : null,
+        publishedAt: data.published ? old.publishedAt || new Date() : null,
         audio,
         cover,
         bytes,
@@ -344,8 +345,8 @@ export async function createMusicFromUploads(
   artworkKey?: string | null,
 ) {
   requireStorage();
-  const staged = [audioKey, artworkKey].filter(
-    (key): key is string => Boolean(key),
+  const staged = [audioKey, artworkKey].filter((key): key is string =>
+    Boolean(key),
   );
   let artwork: { source: string; key: string } | null = null;
   try {
@@ -363,6 +364,7 @@ export async function createMusicFromUploads(
         title: data.title,
         artist: data.artist,
         genre: data.genre,
+        kind: data.kind,
         description: data.description,
         release: data.release,
         published: data.published,
@@ -392,8 +394,8 @@ export async function updateMusicFromUploads(
   artworkKey?: string | null,
 ) {
   requireStorage();
-  const staged = [audioKey, artworkKey].filter(
-    (key): key is string => Boolean(key),
+  const staged = [audioKey, artworkKey].filter((key): key is string =>
+    Boolean(key),
   );
   let artwork: { source: string; key: string } | null = null;
   try {
@@ -424,13 +426,12 @@ export async function updateMusicFromUploads(
         title: data.title,
         artist: data.artist,
         genre: data.genre,
+        kind: data.kind,
         description: data.description,
         release: data.release,
         published: data.published,
         featured: data.featured,
-        publishedAt: data.published
-          ? old.publishedAt || new Date()
-          : null,
+        publishedAt: data.published ? old.publishedAt || new Date() : null,
         audio,
         cover,
         bytes,
@@ -464,6 +465,7 @@ export async function patchMusic(
   patch: {
     title?: string;
     artist?: string;
+    kind?: "music" | "poem";
     genre?: string;
     description?: string;
     release?: string | null;
@@ -481,9 +483,7 @@ export async function patchMusic(
       ...patch,
       ...(patch.published !== undefined
         ? {
-            publishedAt: patch.published
-              ? old.publishedAt || new Date()
-              : null,
+            publishedAt: patch.published ? old.publishedAt || new Date() : null,
           }
         : {}),
       updated: new Date(),

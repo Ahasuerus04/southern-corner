@@ -24,11 +24,12 @@ export default async function Music({
     catalog({
       q: typeof p.q === "string" ? p.q : "",
       genre: category,
+      kind: "music",
       sort: p.sort,
       limit: 17,
       offset: (pg - 1) * 16,
     }),
-    genres(),
+    genres({ kind: "music" }),
   ]);
   const link = (n: number) =>
     "/music?" + new URLSearchParams({ ...p, page: String(n) });

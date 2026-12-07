@@ -10,6 +10,7 @@ export function apiTrack(t: Track) {
     slug: t.slug,
     title: t.title,
     artist: t.artist,
+    kind: t.kind,
     category: t.genre,
     genre: t.genre,
     description: t.description,

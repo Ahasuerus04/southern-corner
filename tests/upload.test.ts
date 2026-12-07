@@ -22,6 +22,7 @@ describe("direct upload payload", () => {
     expect(parsed.success).toBe(true);
     if (parsed.success) {
       expect(parsed.data.metadata.genre).toBe("Test");
+      expect(parsed.data.metadata.kind).toBe("music");
       expect(parsed.data.metadata.published).toBe(true);
     }
   });

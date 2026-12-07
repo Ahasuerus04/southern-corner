@@ -11,11 +11,7 @@ import {
   updateMusic,
   updateMusicFromUploads,
 } from "./music-service";
-import {
-  audioLimit,
-  coverLimit,
-  musicUploadSchema,
-} from "./validation";
+import { audioLimit, coverLimit, musicUploadSchema } from "./validation";
 
 const fail = (status: number, error: string) =>
   Response.json({ error }, { status });
@@ -23,7 +19,7 @@ const fail = (status: number, error: string) =>
 async function finalize(request: Request) {
   const json = await request.json().catch(() => null);
   const parsed = musicUploadSchema.safeParse(json);
-  if (!parsed.success) return fail(400, "Check the submitted music details.");
+  if (!parsed.success) return fail(400, "Check the submitted track details.");
   const { id, metadata, audio, artwork } = parsed.data;
   if (!id && !audio) return fail(400, "An MP3 recording is required.");
   if (id && !audio && !artwork)
@@ -41,8 +37,7 @@ async function finalize(request: Request) {
     );
     return Response.json({ ok: true, id: created.id }, { status: 201 });
   } catch (error) {
-    if (error instanceof MusicError)
-      return fail(error.status, error.message);
+    if (error instanceof MusicError) return fail(error.status, error.message);
     console.error("Finalize upload failed", { error });
     return fail(
       503,
@@ -67,7 +62,10 @@ export async function handleMusicPost(request: Request) {
   try {
     const form = await request.formData();
     const rawId = form.get("id");
-    if (rawId !== null && (typeof rawId !== "string" || !z.uuid().safeParse(rawId).success))
+    if (
+      rawId !== null &&
+      (typeof rawId !== "string" || !z.uuid().safeParse(rawId).success)
+    )
       return fail(400, "Invalid track.");
     const id = typeof rawId === "string" ? rawId : "";
     const action = form.get("action");
@@ -86,8 +84,7 @@ export async function handleMusicPost(request: Request) {
     const created = await createMusic(form);
     return Response.json({ ok: true, id: created.id }, { status: 201 });
   } catch (error) {
-    if (error instanceof MusicError)
-      return fail(error.status, error.message);
+    if (error instanceof MusicError) return fail(error.status, error.message);
     return fail(
       503,
       "Could not save this change. Check object storage and database configuration.",

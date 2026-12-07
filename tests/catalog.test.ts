@@ -7,6 +7,7 @@ import {
   audioLimit,
   slug,
   looksLikeMp3,
+  musicMetadataSchema,
   musicPatchSchema,
   loginSchema,
 } from "../lib/validation";
@@ -32,6 +33,15 @@ test("audio size limits and required metadata", () => {
   expect(fits(audioLimit, audioLimit)).toBe(true);
   expect(metadataSchema.safeParse({ title: " " }).success).toBe(false);
   expect(slug("../text / <x>")).toMatch(/^[a-z0-9-]+$/);
+});
+test("metadata defaults to music and accepts poems", () => {
+  expect(
+    musicMetadataSchema.parse({ title: "Poem", artist: "Poet" }).kind,
+  ).toBe("music");
+  expect(
+    musicMetadataSchema.parse({ title: "Poem", artist: "Poet", kind: "poem" })
+      .kind,
+  ).toBe("poem");
 });
 test("throttle repeats and expire buckets", () => {
   expect(allow("one", 1, 100, 0)).toBe(true);
@@ -71,11 +81,14 @@ test("metadata patch maps category and validates login", () => {
   expect(musicPatchSchema.parse({ category: "House" })).toEqual({
     genre: "House",
   });
+  expect(musicPatchSchema.parse({ kind: "poem" })).toEqual({
+    kind: "poem",
+  });
   expect(musicPatchSchema.parse({ published: "on" })).toEqual({
     published: true,
   });
-  expect(loginSchema.safeParse({ identifier: "admin", password: "x" }).success).toBe(
-    true,
-  );
+  expect(
+    loginSchema.safeParse({ identifier: "admin", password: "x" }).success,
+  ).toBe(true);
   expect(loginSchema.safeParse({ password: "x" }).success).toBe(false);
 });

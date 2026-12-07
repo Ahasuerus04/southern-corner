@@ -76,7 +76,7 @@ export default async function Dashboard() {
 
       <div className="metrics">
         {[
-          ["Total songs", stats.total],
+          ["Total tracks", stats.total],
           ["Published", stats.published],
           ["Drafts", stats.drafts],
           ["Total downloads", stats.downloads],
@@ -119,10 +119,10 @@ export default async function Dashboard() {
         <section className="panel">
           <div className="section-head">
             <h2>Recently uploaded</h2>
-            <Link href="/admin/dashboard/music">Manage music</Link>
+            <Link href="/admin/dashboard/music">Manage catalog</Link>
           </div>
           {!recent.length && (
-            <p>No music yet. Upload your first MP3 to get started.</p>
+            <p>No tracks yet. Upload your first MP3 to get started.</p>
           )}
           <div className="recent-list">
             {recent.map((track) => (
@@ -175,7 +175,7 @@ export default async function Dashboard() {
 
       <div className="section-head">
         <h2>Top 10 downloads</h2>
-        <Link href="/admin/dashboard/music">All music</Link>
+        <Link href="/admin/dashboard/music">All content</Link>
       </div>
       <Rows list={top} ranked />
     </main>

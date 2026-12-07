@@ -52,10 +52,10 @@ export function MusicTable({ list }: { list: Track[] }) {
   if (!list.length)
     return (
       <div className="empty">
-        <h3>No music matches this view</h3>
+        <h3>No content matches this view</h3>
         <p>Try a different search or category, or upload a new recording.</p>
         <Link className="primary" href="/admin/dashboard/music/new">
-          Upload music
+          Upload content
         </Link>
       </div>
     );
@@ -68,6 +68,7 @@ export function MusicTable({ list }: { list: Track[] }) {
             <tr>
               <th scope="col">Artwork</th>
               <th scope="col">Title</th>
+              <th scope="col">Type</th>
               <th scope="col">Artist</th>
               <th scope="col">Category</th>
               <th scope="col">Uploaded</th>
@@ -90,6 +91,11 @@ export function MusicTable({ list }: { list: Track[] }) {
                   <small className={track.published ? "pill live" : "pill"}>
                     {track.published ? "Published" : "Draft"}
                   </small>
+                </td>
+                <td>
+                  <span className="pill">
+                    {track.kind === "poem" ? "Poem" : "Music"}
+                  </span>
                 </td>
                 <td>{track.artist}</td>
                 <td>
@@ -186,8 +192,8 @@ export function MusicTable({ list }: { list: Track[] }) {
             <h2 id="delete-music-title">Delete “{target.title}”?</h2>
             <p>
               This permanently removes the database record, MP3, artwork and
-              download history for <b>{target.artist}</b>. This action cannot
-              be undone.
+              download history for <b>{target.artist}</b>. This action cannot be
+              undone.
             </p>
             <div className="actions">
               <button

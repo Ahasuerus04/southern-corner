@@ -4,23 +4,21 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { and, asc, count, desc, eq, ilike, or } from "drizzle-orm";
 import { tracks } from "./schema";
 import { samples, demo } from "./demo";
-import { rank, type Track } from "./types";
+import { rank, type Track, type TrackKind } from "./types";
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   max: 5,
   connectionTimeoutMillis: 5000,
 });
 export const db = drizzle(pool);
-export function present(
-  r: typeof tracks.$inferSelect,
-  admin = false,
-): Track {
+export function present(r: typeof tracks.$inferSelect, admin = false): Track {
   return {
     id: r.id,
     slug: r.slug,
     title: r.title,
     artist: r.artist,
     genre: r.genre,
+    kind: r.kind === "poem" ? "poem" : "music",
     description: r.description,
     // Draft artwork is only visible to an authenticated administrator.
     cover: r.cover
@@ -37,6 +35,7 @@ export async function catalog(
   o: {
     q?: string;
     genre?: string;
+    kind?: TrackKind;
     sort?: string;
     limit?: number;
     offset?: number;
@@ -55,6 +54,7 @@ export async function catalog(
         (t) =>
           (!o.slug || o.slug === t.slug) &&
           (!o.id || o.id === t.id) &&
+          (!o.kind || o.kind === t.kind) &&
           (!o.genre || o.genre === t.genre) &&
           [t.title, t.artist, t.genre].some((v) =>
             v.toLowerCase().includes(q.toLowerCase()),
@@ -81,6 +81,7 @@ export async function catalog(
         o.admin ? undefined : eq(tracks.published, true),
         o.slug ? eq(tracks.slug, o.slug) : undefined,
         o.id ? eq(tracks.id, o.id) : undefined,
+        o.kind ? eq(tracks.kind, o.kind) : undefined,
         o.genre ? eq(tracks.genre, o.genre) : undefined,
         o.featured ? eq(tracks.featured, true) : undefined,
         q
@@ -107,12 +108,19 @@ export async function catalog(
   return rows.map((row) => present(row, o.admin));
 }
 export async function catalogCount(
-  o: { q?: string; genre?: string; featured?: boolean; admin?: boolean } = {},
+  o: {
+    q?: string;
+    genre?: string;
+    kind?: TrackKind;
+    featured?: boolean;
+    admin?: boolean;
+  } = {},
 ) {
   const q = o.q?.slice(0, 120) || "";
   if (demo)
     return samples.filter(
       (t) =>
+        (!o.kind || o.kind === t.kind) &&
         (!o.genre || o.genre === t.genre) &&
         (!o.featured || t.featured) &&
         [t.title, t.artist, t.genre].some((v) =>
@@ -127,6 +135,7 @@ export async function catalogCount(
     .where(
       and(
         o.admin ? undefined : eq(tracks.published, true),
+        o.kind ? eq(tracks.kind, o.kind) : undefined,
         o.genre ? eq(tracks.genre, o.genre) : undefined,
         o.featured ? eq(tracks.featured, true) : undefined,
         q
@@ -141,14 +150,28 @@ export async function catalogCount(
   return row?.n ?? 0;
 }
 
-export async function genres(options: { admin?: boolean } = {}) {
-  if (demo) return [...new Set(samples.map((track) => track.genre))];
+export async function genres(
+  options: { admin?: boolean; kind?: TrackKind } = {},
+) {
+  if (demo)
+    return [
+      ...new Set(
+        samples
+          .filter((track) => !options.kind || track.kind === options.kind)
+          .map((track) => track.genre),
+      ),
+    ];
   if (!process.env.DATABASE_URL) return [];
   return (
     await db
       .selectDistinct({ genre: tracks.genre })
       .from(tracks)
-      .where(options.admin ? undefined : eq(tracks.published, true))
+      .where(
+        and(
+          options.admin ? undefined : eq(tracks.published, true),
+          options.kind ? eq(tracks.kind, options.kind) : undefined,
+        ),
+      )
       .orderBy(tracks.genre)
   ).map((row) => row.genre);
 }

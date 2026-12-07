@@ -13,11 +13,14 @@ const flag = z
 
 const optionalFlag = flag.optional();
 
+const trackKind = z.enum(["music", "poem"]).default("music");
+
 /** Multipart form payload used by the upload/edit screen. */
 export const musicMetadataSchema = z
   .object({
     title: z.string().trim().min(1).max(180),
     artist: z.string().trim().min(1).max(150),
+    kind: trackKind,
     category,
     genre: category,
     description: z.string().trim().max(4000).default(""),
@@ -31,6 +34,7 @@ export const musicMetadataSchema = z
   .transform((v) => ({
     title: v.title,
     artist: v.artist,
+    kind: v.kind,
     genre: v.category ?? v.genre ?? "Other",
     description: v.description,
     release: v.release,
@@ -50,12 +54,8 @@ export type MusicMetadata = z.infer<typeof musicMetadataSchema>;
  */
 export const musicUploadSchema = z.object({
   id: z.uuid().optional(),
-  audio: z
-    .object({ key: z.string().trim().min(1).max(512) })
-    .optional(),
-  artwork: z
-    .object({ key: z.string().trim().min(1).max(512) })
-    .optional(),
+  audio: z.object({ key: z.string().trim().min(1).max(512) }).optional(),
+  artwork: z.object({ key: z.string().trim().min(1).max(512) }).optional(),
   metadata: musicMetadataSchema,
 });
 
@@ -64,6 +64,7 @@ export const musicPatchSchema = z
   .object({
     title: z.string().trim().min(1).max(180).optional(),
     artist: z.string().trim().min(1).max(150).optional(),
+    kind: z.enum(["music", "poem"]).optional(),
     category,
     genre: category,
     description: z.string().trim().max(4000).optional(),
@@ -74,6 +75,7 @@ export const musicPatchSchema = z
   .transform((v) => ({
     ...(v.title !== undefined ? { title: v.title } : {}),
     ...(v.artist !== undefined ? { artist: v.artist } : {}),
+    ...(v.kind !== undefined ? { kind: v.kind } : {}),
     ...(v.category !== undefined || v.genre !== undefined
       ? { genre: v.category ?? v.genre }
       : {}),
@@ -94,17 +96,11 @@ export const loginSchema = z
   });
 
 export const audioLimit =
-  Math.min(
-    200,
-    Math.max(1, Number(process.env.MAX_AUDIO_SIZE_MB) || 32),
-  ) *
+  Math.min(200, Math.max(1, Number(process.env.MAX_AUDIO_SIZE_MB) || 32)) *
   1024 *
   1024;
 export const coverLimit =
-  Math.min(
-    50,
-    Math.max(1, Number(process.env.MAX_ARTWORK_SIZE_MB) || 5),
-  ) *
+  Math.min(50, Math.max(1, Number(process.env.MAX_ARTWORK_SIZE_MB) || 5)) *
   1024 *
   1024;
 
@@ -118,10 +114,13 @@ export function fits(size: number, cap: number) {
  */
 export function looksLikeMp3(bytes: Uint8Array) {
   if (bytes.length < 4) return false;
-  if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33)
-    return true; // "ID3"
+  if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) return true; // "ID3"
   // 11-bit frame sync + MPEG Layer III layer bits.
-  return bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0 && (bytes[1] & 0x06) === 0x02;
+  return (
+    bytes[0] === 0xff &&
+    (bytes[1] & 0xe0) === 0xe0 &&
+    (bytes[1] & 0x06) === 0x02
+  );
 }
 
 export function slug(title: string) {

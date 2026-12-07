@@ -24,6 +24,7 @@ export function Nav() {
           {[
             ["/", "Home"],
             ["/music", "Library"],
+            ["/poems", "Poems"],
             ["/top-10", "Top 10"],
             ["/about", "About"],
           ].map(([url, title]) => (

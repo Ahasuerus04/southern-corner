@@ -615,9 +615,27 @@ input[type="range"] {
     min-height: 410px;
   }
 }
+@media (max-width: 900px) {
+  .open-tag {
+    display: none;
+  }
+}
 @media (max-width: 800px) {
   .navwrap {
     gap: 25px;
+  }
+  .navwrap nav {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .navwrap nav::-webkit-scrollbar {
+    display: none;
+  }
+  .navwrap nav a {
+    white-space: nowrap;
+    flex: 0 0 auto;
   }
   .cards {
     gap: 12px;
@@ -988,7 +1006,7 @@ input[type="range"] {
 }
 .admin-table {
   width: 100%;
-  min-width: 780px;
+  min-width: 840px;
   border-collapse: collapse;
   font-size: 13px;
 }
@@ -1148,7 +1166,7 @@ input[type="range"] {
   .dialog {
     padding: 20px;
   }
-  #has{
+  #has {
     display: none;
   }
 }
@@ -1165,4 +1183,3 @@ input[type="range"] {
     padding: 6px 3px;
   }
 }
-

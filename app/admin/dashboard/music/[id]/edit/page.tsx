@@ -25,7 +25,7 @@ export default async function EditMusic({
   return (
     <main className="wrap page">
       <span className="kicker">ADMINISTRATOR / EDIT</span>
-      <h1>Edit music</h1>
+      <h1>Edit track</h1>
       <AdminNav />
       <Editor
         t={present(track[0], true)}

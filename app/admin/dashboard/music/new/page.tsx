@@ -11,7 +11,7 @@ export default async function NewMusic() {
   return (
     <main className="wrap page">
       <span className="kicker">ADMINISTRATOR / UPLOAD</span>
-      <h1>Upload music</h1>
+      <h1>Upload music or poem</h1>
       <AdminNav />
       <Editor categories={categories} />
     </main>

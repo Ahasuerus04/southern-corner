@@ -21,12 +21,18 @@ export async function GET(request: Request) {
     100,
     Math.max(1, Number.parseInt(params.get("limit") || "", 10) || 20),
   );
+  const requestedKind = params.get("kind");
+  const kind =
+    requestedKind === "music" || requestedKind === "poem"
+      ? (requestedKind as "music" | "poem")
+      : undefined;
   const filters = {
     q: params.get("q")?.slice(0, 120) || "",
     genre:
       params.get("category")?.slice(0, 80) ||
       params.get("genre")?.slice(0, 80) ||
       "",
+    kind,
     sort: params.get("sort") || "newest",
   };
   try {

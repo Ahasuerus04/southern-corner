@@ -1,9 +1,11 @@
+export type TrackKind = "music" | "poem";
 export type Track = {
   id: string;
   slug: string;
   title: string;
   artist: string;
   genre: string;
+  kind: TrackKind;
   description: string;
   cover: string;
   duration: number;
