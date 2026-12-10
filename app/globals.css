@@ -6,7 +6,7 @@
   --edge: #303630;
   --ink: #f3f4ee;
   --soft: #adb3aa;
-  --lime: #f4ffd7;
+  --lime: #bfff00;
   --dim: #829277;
   --danger: #ff9a8a;
 }
@@ -77,7 +77,7 @@ header {
   white-space: nowrap;
 }
 .logo span {
-  border-radius: 8px;
+  border-radius: 18px;
   background: var(--lime);
   color: #152512;
   display: grid;
@@ -472,10 +472,13 @@ small,
 .primary {
   background: var(--lime);
   color: #172113;
+ 
+ 
 }
 .primary:hover {
-  background: #dafbaa;
-  color: #172113;
+  background: #91cf35;
+  color: #000000;
+ 
 }
 .secondary {
   border: 1px solid var(--edge);
@@ -486,6 +489,8 @@ footer {
   padding: 25px 0 100px;
   margin-top: 45px !important;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
   align-items: center;
 }
@@ -502,7 +507,27 @@ footer > a:last-child {
   color: var(--soft);
 }
 footer > a:last-child {
-  margin-left: auto;
+  margin-left: 0;
+}
+footer .socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+footer .socials a {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  color: var(--soft);
+}
+footer .socials a:hover,
+footer .socials a:focus-visible {
+  color: #152512;
+  background: var(--lime);
+  border-color: var(--lime);
 }
 .player {
   position: fixed;
@@ -825,23 +850,23 @@ input[type="range"] {
   --bg: #e5eada;
   --surface: white;
   --edge: #d6dece;
-  --ink: #182117;
+  --ink: #0a5e01;
   --soft: #53604f;
-  --lime: #091301;
+  --lime: #2c6e00;
   --dim: #65765d;
   --danger: #a52a1a;
 }
 .light .hero,
 .light .player {
   color: #f4f5ee;
-  --lime: #c2f67a;
+  --lime: #48ff00;
   --soft: #adb3aa;
 }
 .light .logo span,
 .light .primary,
 .light .play-btn,
 .light .search-box button {
-  background: #c2f67a;
+  background: #94fd01;
 }
 .light nav a[aria-current="page"] {
   background: #dfead5;
@@ -850,7 +875,7 @@ input[type="range"] {
   color: var(--ink);
 }
 .light .art .play-btn {
-  color: #152312;
+  color: #54d737;
 }
 @media (max-width: 800px) {
   .theme-switch {
@@ -1175,11 +1200,10 @@ input[type="range"] {
     font-size: 17px;
     letter-spacing: -0.5px;
   }
-  header .logo span {
-    display: none;
-  }
+     
   .navwrap nav a {
     font-size: 10px;
     padding: 6px 3px;
   }
+   
 }

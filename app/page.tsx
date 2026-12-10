@@ -41,7 +41,7 @@ export default async function Home() {
           </Form>
         </div>
         <span className="hero-catalog">
-          <Disc3 size={13} /> eNaFe Sounds PRESSING &nbsp;/&nbsp; VOL. 001
+          <Disc3 size={13} /> eNaFe Sounds &nbsp;/&nbsp; 
         </span>
       </section>
       <section>

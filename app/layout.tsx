@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Toaster } from "sonner";
-import { Nav, Logo } from "@/components/nav";
+import { Nav, Logo, Socials } from "@/components/nav";
 import { Player } from "@/components/player";
 import { demo } from "@/lib/demo";
 import "./globals.css";
@@ -27,14 +27,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <Nav />
         {children}
-        <footer className="wrap">
-          <Logo />
+        
+          <footer className="wrap">
+       
+                  <Logo />
           <small>
             {demo
               ? "Local development collection · original demo recordings"
               : "Sponsored by mihag creations team"
   }
           </small>
+          <Socials />
           <Link href="/admin" id="has">Created by Hasuerus </Link>
         </footer>
         <Player />
