@@ -55,14 +55,15 @@ export async function POST(request: Request) {
 
   try {
     const origin = new URL(request.url).origin;
+    // This is a server-to-server call and `sameOrigin(request)` above has
+    // already validated the browser origin. Passing the browser's Origin and
+    // Cookie headers here would make Better Auth re-check them against
+    // BETTER_AUTH_URL, which breaks sign-in whenever the canonical auth URL
+    // differs from the request host (for example on Vercel).
     const response = await authRequest(
       new Request(new URL("/api/auth/sign-in/email", origin), {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          origin,
-          cookie: request.headers.get("cookie") ?? "",
-        },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email,
           password: parsed.data.password,
